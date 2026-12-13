@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#203e39">
+<title>镜中青龙 · 海路回声 V7.1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="reading">
+<canvas id="field" aria-label="镜中青龙三维行走场景，方向键或点地行走"></canvas>
+<div id="start"><b>镜中青龙</b><span id="progress">穿纸为树，折页成镇</span><i></i></div>
+<header>
+ <div class="panel" id="title"><b>镜中青龙</b><span aria-hidden="true">·</span><em id="chapter">衔春</em></div>
+ <nav>
+
+ <button id="notes">图录 <span id="cnt">0/5</span></button>
+ <button id="more">行囊</button><button id="trial" hidden>再战</button>
+ </nav>
+</header>
+<div id="readout"><div id="mission" class="panel"></div><div id="toast" role="status"></div></div>
+<div id="detail"></div><div id="task"></div>
+<div id="pointers"></div>
+<div id="actions"></div>
+<footer><button id="switch"></button><span class="panel" id="controls">WASD 行走　E 交互　Q 换角　拖动转镜　滚动缩放</span><div id="flights"><button id="jump" class="wing">跃</button><button id="jumpB" class="wing">跃</button></div><button id="tip">引路</button></footer>
+<div class="pad" id="joy0"><div><span>青</span></div></div><div class="pad" id="joy1"><div></div><span>绶</span></div>
+<div id="seaPad" aria-label="航船控制">
+ <div><button data-key="ArrowLeft" aria-label="向左掌舵"><i>←</i>左舵</button><button data-key="ArrowRight" aria-label="向右掌舵"><i>→</i>右舵</button></div>
+ <div><button data-key="ArrowUp" aria-label="加速"><i>↑</i>加速</button><button data-key="ArrowDown" aria-label="减速"><i>↓</i>减速</button></div>
+</div>
+<dialog id="paper"><button id="close" aria-label="合上">合</button><article></article></dialog>
+<script type="module" src="src/play.js"></script>
+</body></html>
