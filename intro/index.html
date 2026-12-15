@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062725">
+<title>镜中青龙 · 海路回声 | 纸雕冒险游戏</title>
+<meta name="description" content="跟随阿青与阿绶，走进纸雕青龙镇。从古井到外海，找回散落的七页航簿。支持单人换角与电脑双人同屏。">
+<link rel="icon" href="assets/images/emblem.svg">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/journey.js" defer></script>
+<script src="js/gallery.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 30 16"><path d="M1 8h26M20 1l8 7-8 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="bud" viewBox="0 0 60 32"><path d="M30 29Q16 17 30 2Q44 17 30 29ZM30 29Q14 29 10 9Q25 11 30 29ZM30 29Q46 29 50 9Q35 11 30 29ZM16 21L3 17Q12 32 30 29Q48 32 57 17L44 21"/></symbol>
+</svg>
+<a href="#story" class="skip">跳至故事背景</a>
+<header class="top">
+<a class="brand" href="#home"><img src="assets/images/emblem.svg" alt=""><span class="word"><span>镜</span><span>中</span><span>青</span><span>龙</span></span></a>
+<nav aria-label="章节导航" id="nav">
+<a href="#home" aria-current="location">首页</a><a href="#story">故事背景</a><a href="#cast">角色介绍</a><a href="#journey">玩法介绍</a><a href="#gallery">游戏图集</a>
+</nav>
+<div class="tools">
+<button id="sound" title="播放《青浦晚汐》" aria-label="播放《青浦晚汐》" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><i></i><i></i><i></i></button>
+</div>
+<div class="progress"></div>
+</header>
+<audio id="bgm" preload="none" src="assets/audio/estuary.mp3" loop></audio>
+<audio id="page" preload="none" src="assets/audio/page.wav"></audio>
+<main>
+<div class="track">
+<div class="traveler" aria-hidden="true">
+<div class="mirror"></div>
+<div class="bronze"><div class="piece"></div><div class="piece"></div></div>
+</div>
+<section id="home" aria-label="卷首">
+<div class="sky"></div><div class="lights" aria-hidden="true"></div>
+<div class="hero inner">
+<div class="intro">
+<h1><span class="main-title"><span class="word"><span>镜</span><span>中</span><span>青</span><span>龙</span></span></span><span class="sub">海路回声</span></h1>
+<p>一面断镜，两只鹦鹉，<wbr>一本被潮水冲散的航簿</p>
+<a class="play" href="../" target="_blank" rel="noopener"><svg viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z"/></svg>立即试玩</a>
+</div>
+<div class="origin" aria-hidden="true"></div>
+</div>
+<a class="scroll" href="#story">向下探索<svg viewBox="0 0 40 22"><path d="m3 3 17 10L37 3M11 13l9 5 9-5"/></svg></a>
+</section>
+<section id="story" class="paper">
+<div class="stage"><div class="inner columns">
+<figure class="rest">
+<div class="still" aria-hidden="true"><div class="piece"></div><div class="piece"></div></div>
+<figcaption>唐 · 鹦鹉衔枝绶带纹铜镜<small>上海博物馆藏　｜　断裂效果为示意</small></figcaption>
+</figure>
+<div class="copy">
+<div class="chapter">卷一<i></i>故事背景</div>
+<h2>古井里的回声</h2>
+<p>2012 年，上海青浦青龙镇遗址。<br>考古人员从一口古井里发现三面唐代铜镜，其中一面断成了两半。</p>
+<blockquote>“船已经走了，我们寄出的那只碗，后来到了哪里？”</blockquote>
+<p>井水映出一座纸雕古港，<br>镜中两只鹦鹉从镜背飞下，<br class="narrow">循着船工的号子去找那只瓷碗，<br>潮水冲散的七页航簿，正等你一页页拾回。</p>
+<button class="ink-link" data-open="relic">细看镜背纹样<svg><use href="#arrow"/></svg></button>
+</div></div></div>
+</section>
+<section id="cast">
+<div class="inner columns">
+<div class="copy">
+<div class="chapter">卷二<i></i>角色介绍</div>
+<h2>镜中双鹦</h2>
+<div class="choices" id="pick" role="group" aria-label="选择角色"><button aria-pressed="true">阿青</button><button aria-pressed="false">阿绶</button></div>
+<div aria-live="polite" id="profile">
+<h3>青羽衔花 · 认纹辨器</h3>
+<p>“我记得那只碗的模样。”</p>
+<p>一摞瓷器里，阿青一眼就能认出那圈褐绿相间的莲瓣。和朋友同行时，记得让它去衔青色六瓣花，踩下南岸的青印。到了海上，船舵也交给它。</p>
+</div>
+</div>
+<div class="portrait"><div class="disc"></div><div class="bird" role="img" aria-label="衔着花枝的阿青"></div></div>
+</div>
+</section>
+</div>
+<section id="journey" class="paper chapter-section">
+<div class="leaf">
+<div class="inner">
+<div class="chapter">卷三<i></i>玩法介绍</div><h2>七页航簿</h2>
+<div class="chart">
+<svg class="waterway" viewBox="0 0 960 60" preserveAspectRatio="none" aria-hidden="true">
+<path id="bed" d="M0 30 C60 30 100 8 160 8 S260 52 320 52 S420 16 480 16 S580 51 640 51 S740 8 800 8 S900 30 960 30"/>
+<use href="#bed" id="trail"/>
+</svg>
+<div id="chapters" role="group" aria-label="选择关卡">
+<button aria-pressed="true">衔春</button><button>听井</button><button>认瓷</button><button>踏潮</button><button>出海</button><button>来信</button><button>归镜</button>
+</div></div>
+<div class="spread">
+<div class="plate"><img loading="lazy" src="assets/images/talk.webp" alt="双鹦在水乡相遇"></div>
+<div class="page" aria-live="polite">
+<div id="count">第一章 · 01 / 07</div>
+<h3>衔春</h3><p id="objective"></p><div class="hint"><strong>双人同行</strong><p></p></div>
+<div class="page-actions"><button class="round prev" aria-label="上一章"><svg><use href="#arrow"/></svg></button>
+<button class="round next" aria-label="下一章"><svg><use href="#arrow"/></svg></button>
+</div>
+</div></div>
+<p class="after">读完七章，再寻齐五枚馆印，即可开启五项再战挑战。</p>
+</div></div>
+</section>
+<section id="gallery" class="chapter-section">
+<div class="inner">
+<div class="chapter">卷四<i></i>游戏图集</div><h2>纸上青龙镇</h2>
+<div class="slides" aria-label="8 幅实机画面" aria-roledescription="轮播图" role="region">
+<div class="orbit" tabindex="0" role="group" aria-label="拖动或按左右键切换，按回车放大"><div class="ring"></div></div>
+<div class="transport">
+<button class="round prev" aria-label="上一幅"><svg><use href="#arrow"/></svg></button>
+<div class="legend" aria-live="off"></div>
+<button class="round next" aria-label="下一幅"><svg><use href="#arrow"/></svg></button>
+</div>
+<div class="pager"><div class="dots" role="group" aria-label="切换画面"></div>
+<button id="auto" aria-label="暂停轮播" title="暂停轮播"><span></span></button></div>
+</div>
+<div class="end"><svg><use href="#bud"/></svg><h3>潮生了，一起启程吧</h3>
+<a class="play" href="../" target="_blank" rel="noopener"><svg viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z"/></svg>立即试玩</a>
+</div>
+</div>
+</section>
+</main>
+<footer><span>《镜中青龙 · 海路回声》——立体纸雕传统文化探索网页游戏</span><a href="#home">返回卷首 ↑</a></footer>
+<dialog id="relic" aria-labelledby="relicTitle">
+<button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+<h2 id="relicTitle">镜背上的两只鸟</h2>
+<img src="assets/images/mirror.webp" loading="lazy" alt="游戏美术中的铜镜，衔枝双鹦与两条朱绶相对环绕">
+<p>游戏的灵感来自唐代鹦鹉衔枝绶带纹铜镜。<br>顺着镜背的花枝看，两只鹦鹉隔着镜钮相望，<br>我们分别把一枝花和一根绶带交给它们，构成双生角色的概念。</p><p class="note">图为游戏创作插画。角色、货单与三封来信均属虚构，相似的纹样也无法证明那只碗的去向。</p>
+<a class="ink-link" href="game/records.html" target="_blank" rel="noopener">翻阅文物图录<svg><use href="#arrow"/></svg></a>
+</dialog>
+<dialog id="viewer" aria-label="实机画面">
+<button class="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+<img alt=""><div><button class="round prev" aria-label="上一幅"><svg><use href="#arrow"/></svg></button><span aria-live="polite"></span><button aria-label="下一幅" class="round next"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+</body></html>
