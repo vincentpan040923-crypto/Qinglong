@@ -22,7 +22,7 @@
   --h: 82px;
   --paper: #f9ebcd;
   --line: #dcb67970;
-  --brush: Brush, STKaiti, KaiTi, serif;
+  --brush: Brush, Song, STKaiti, KaiTi, serif;
 }
 * {
   box-sizing: border-box;
@@ -701,6 +701,11 @@ h3 {
     url(../assets/images/night.webp) center bottom/100% auto no-repeat,
     #042523;
   padding-bottom: 0;
+}
+@media (max-width: 600px), (orientation: landscape) and (pointer: coarse) and (max-height: 600px) and (max-width: 980px) {
+  #gallery {
+    background: linear-gradient(#052f2de8 0%, #062e2bc9 48%, #001e1d44), #042523;
+  }
 }
 .dots button {
   padding: 12px;
@@ -1449,6 +1454,31 @@ footer a {
 .bronze:not(.apart) .piece,
 .still {
   display: none;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  /* 以视口为基准，滚动时无需逐帧补偿页面位移。 */
+  .traveler {
+    position: fixed;
+  }
+  .bronze:before,
+  .piece {
+    background-size: 118% 118%;
+    background-position: 48% 45%;
+  }
+  /* 取景略收进镜缘，避免滤镜在移动端被裁成矩形。 */
+  .bronze,
+  .still {
+    filter: none;
+    isolation: isolate;
+  }
+  .bronze:after,
+  .still:after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 88% 3% -14%;
+    background: radial-gradient(ellipse closest-side, #41271234, transparent);
+  }
 }
 .piece:first-child {
   clip-path: polygon(

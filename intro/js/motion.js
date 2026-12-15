@@ -11,6 +11,7 @@
   const pieces = [...document.querySelectorAll('.bronze .piece')];
   const cue = $('.scroll');
   const stacked = matchMedia('(orientation:portrait) and (max-width:1100px),(max-width:720px)');
+  const phone = matchMedia('(max-width:600px) and (orientation:portrait)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const nav = [...document.querySelectorAll('nav a')];
   const header = $('.top'),
@@ -73,8 +74,8 @@
     progress.style.transform = 'scaleX(' + unit(y / range) + ')';
     const active = marks.reduce((n, top, i) => (top <= y + height * 0.45 ? i : n), 0);
     nav.forEach((a, i) => {
-      if (i === active) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+      if (i === active && !a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'location');
+      if (i !== active) a.removeAttribute('aria-current');
     });
     if (reduced.matches) return;
     // 页面本身以 1 倍速度上移，反向抵消部分位移，得到远、中、近三层。
@@ -88,16 +89,25 @@
       b = points[last ? 2 : 1];
     const p = ease(t);
     // 两个章节相接时先让镜子收小，再把它送往下一处留白。
-    const seam = Math.sin(Math.PI * t);
+    const fixed = phone.matches;
+    const wave = Math.sin(Math.PI * t);
+    const seam = fixed ? ease(wave) : wave;
     // 竖排时由边缘绕过文字，借中段的留白再回到中轴。
     const arc = stacked.matches
       ? ease(unit(Math.min(t / 0.21, last ? (1 - t) / 0.33 : (0.58 - t) / 0.22)))
       : 0;
-    const size = mix(a.w, b.w, p) * (1 - 0.48 * seam) * (1 - 0.62 * arc);
-    const x = mix(a.x, b.x, p) + arc * innerWidth * (last ? -0.455 : 0.455);
-    const vy = mix(a.y, b.y, p) + (stacked.matches && !last ? height * 0.39 * seam * seam : 0);
+    // 竖屏首段在半程收至最小，回到中轴后只放大，避免尺寸反复变化。
+    const diameter = fixed && !last
+      ? mix(t < 0.5 ? a.w : b.w, (a.w + b.w) * 0.26, seam)
+      : mix(a.w, b.w, p) * (1 - 0.48 * seam);
+    const size = diameter * (1 - 0.62 * arc);
+    const side = fixed ? (innerWidth - size) / 2 - 6 : innerWidth * 0.455;
+    const x = mix(a.x, b.x, p) + arc * side * (last ? -1 : 1);
+    // 手机浏览器收起工具栏时，仍以首屏的稳定布局高度计算弧线。
+    const lift = fixed ? stage : height;
+    const vy = mix(a.y, b.y, p) + (stacked.matches && !last ? lift * 0.39 * wave * wave : 0);
     const angle = last ? 15 * p : -9 * seam;
-    const pivot = Math.min(y, marks[2]);
+    const pivot = fixed ? 0 : Math.min(y, marks[2]);
     mirror.style.transform =
       'translate3d(' +
       (x - points[0].w / 2) +
@@ -135,6 +145,7 @@
   }
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', resize);
+  phone.addEventListener('change', resize);
   addEventListener('pageshow', resize);
   document.fonts.ready.then(resize);
   const ro = new ResizeObserver(resize);
